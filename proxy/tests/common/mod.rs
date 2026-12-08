@@ -254,6 +254,7 @@ impl Proxy {
     }
 
     pub fn client(&self) -> reqwest::Client {
+        #[allow(deprecated)]
         let _ = rustls::crypto::ring::default_provider().install_default();
         reqwest::Client::builder()
             .proxy(reqwest::Proxy::http(self.url()).unwrap())
@@ -262,6 +263,7 @@ impl Proxy {
     }
 
     pub fn client_without_proxy(&self) -> reqwest::Client {
+        #[allow(deprecated)]
         let _ = rustls::crypto::ring::default_provider().install_default();
         reqwest::Client::builder().no_proxy().build().unwrap()
     }
