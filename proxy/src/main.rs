@@ -129,6 +129,9 @@ fn main() -> anyhow::Result<()> {
 }
 
 async fn serve(cli: ServeArgs) -> anyhow::Result<()> {
+    // ring is deprecated since rustls 0.23.48 (no post-quantum KX), but we keep it
+    // for the static musl builds; aws-lc-rs would need a C toolchain there.
+    #[allow(deprecated)]
     let _ = rustls::crypto::ring::default_provider().install_default();
 
     let fetch = FetchConfig {
